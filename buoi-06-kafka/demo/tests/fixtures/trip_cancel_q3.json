@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "before": {
+      "trip_id": 2002,
+      "driver_id": 2,
+      "rider_id": 4,
+      "status": "CREATED",
+      "pickup_quan": "Quận 3",
+      "dropoff_quan": "Bình Thạnh",
+      "fare_vnd": 32000,
+      "distance_km": 4.0
+    },
+    "after": {
+      "trip_id": 2002,
+      "driver_id": 2,
+      "rider_id": 4,
+      "status": "CANCELLED",
+      "pickup_quan": "Quận 3",
+      "dropoff_quan": "Bình Thạnh",
+      "fare_vnd": 32000,
+      "distance_km": 4.0
+    },
+    "source": {
+      "name": "xeom",
+      "schema": "public",
+      "table": "trips",
+      "lsn": 23457222
+    },
+    "op": "u",
+    "ts_ms": 1717301000000
+  }
+}

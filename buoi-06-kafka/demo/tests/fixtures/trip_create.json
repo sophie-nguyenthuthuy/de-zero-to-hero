@@ -1,0 +1,26 @@
+{
+  "payload": {
+    "before": null,
+    "after": {
+      "trip_id": 1001,
+      "driver_id": 1,
+      "rider_id": 3,
+      "status": "CREATED",
+      "pickup_quan": "Quận 1",
+      "dropoff_quan": "Quận 7",
+      "fare_vnd": 55000,
+      "distance_km": 8.5
+    },
+    "source": {
+      "version": "2.7.3.Final",
+      "connector": "postgresql",
+      "name": "xeom",
+      "db": "xeom",
+      "schema": "public",
+      "table": "trips",
+      "lsn": 23456789
+    },
+    "op": "c",
+    "ts_ms": 1717300000000
+  }
+}

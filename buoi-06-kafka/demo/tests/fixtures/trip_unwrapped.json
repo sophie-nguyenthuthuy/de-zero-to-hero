@@ -1,0 +1,13 @@
+{
+  "trip_id": 4004,
+  "driver_id": 4,
+  "rider_id": 2,
+  "status": "COMPLETED",
+  "pickup_quan": "Quận 7",
+  "dropoff_quan": "Quận 1",
+  "fare_vnd": 45000,
+  "distance_km": 6.0,
+  "__op": "u",
+  "__deleted": "false",
+  "__ts_ms": 1717301200000
+}

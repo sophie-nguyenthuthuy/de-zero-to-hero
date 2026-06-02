@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "before": {
+      "trip_id": 3003,
+      "driver_id": 3,
+      "rider_id": 5,
+      "status": "ONGOING",
+      "pickup_quan": "Quận 3",
+      "dropoff_quan": "Gò Vấp",
+      "fare_vnd": 70000,
+      "distance_km": 11.0
+    },
+    "after": {
+      "trip_id": 3003,
+      "driver_id": 3,
+      "rider_id": 5,
+      "status": "COMPLETED",
+      "pickup_quan": "Quận 3",
+      "dropoff_quan": "Gò Vấp",
+      "fare_vnd": 70000,
+      "distance_km": 11.0
+    },
+    "source": {
+      "name": "xeom",
+      "schema": "public",
+      "table": "trips",
+      "lsn": 23457333
+    },
+    "op": "u",
+    "ts_ms": 1717301100000
+  }
+}

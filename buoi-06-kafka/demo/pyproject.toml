@@ -1,0 +1,45 @@
+[project]
+name = "xeom-cdc"
+version = "0.1.0"
+description = "Buổi 6 — Kafka + CDC demo (XeÔm ride-hailing)"
+requires-python = ">=3.10"
+dependencies = [
+    "confluent-kafka>=2.5",
+    "psycopg2-binary>=2.9",
+    "pydantic>=2.5",
+    "loguru>=0.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+parquet = [
+    "pyarrow>=16.0",
+]
+
+[project.scripts]
+xeom-produce = "cdc.producer:run"
+xeom-consume = "cdc.consumer:run_consumer"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
