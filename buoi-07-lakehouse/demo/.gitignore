@@ -1,0 +1,28 @@
+# Secrets
+.env
+
+# Local warehouse + dữ liệu sinh ra
+_warehouse/
+data/
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Spark / IDE
+spark-warehouse/
+derby.log
+metastore_db/
+.idea/
+.vscode/
+.DS_Store

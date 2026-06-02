@@ -1,0 +1,43 @@
+[project]
+name = "nhatot-lakehouse"
+version = "0.1.0"
+description = "Buổi 7 — Lakehouse demo: MinIO + Apache Iceberg + medallion (bronze/silver/gold) + Trino. Domain: NhàTốt proptech VN."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "duckdb>=0.9",
+    "loguru>=0.7",
+    "pyarrow>=14.0",
+]
+
+[project.optional-dependencies]
+# Đường chạy "đầy đủ" với Spark + Iceberg (thường chạy trong container Spark của compose).
+spark = [
+    "pyspark==3.5.1",
+]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.4",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
