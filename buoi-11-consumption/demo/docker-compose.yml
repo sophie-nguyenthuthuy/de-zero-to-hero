@@ -1,0 +1,70 @@
+# =====================================================================
+# SiêuThịMini - Serving stack: ClickHouse (OLAP store) + Metabase (BI)
+# =====================================================================
+# Khởi động:  make up      (hoặc: docker compose up -d)
+# - clickhouse: kho phân tích cột, chứa star schema + marts
+# - metabase  : BI/dashboard, kết nối ClickHouse qua driver
+# - adminer   : công cụ xem DB nhẹ (tuỳ chọn, profile 'tools')
+# DuckDB local KHÔNG cần stack này (xem: make local).
+# =====================================================================
+
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.3
+    container_name: stm_clickhouse
+    environment:
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB:-sieuthimini}
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-stm}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-stm_secret}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+    ports:
+      - "${CLICKHOUSE_HTTP_PORT:-8123}:8123"   # HTTP (Metabase/clients)
+      - "${CLICKHOUSE_TCP_PORT:-9000}:9000"    # native
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - ./sql/clickhouse:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8123/ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  metabase:
+    image: metabase/metabase:v0.49.6
+    container_name: stm_metabase
+    ports:
+      - "${METABASE_PORT:-3000}:3000"
+    environment:
+      MB_DB_TYPE: h2
+      JAVA_TIMEZONE: Asia/Ho_Chi_Minh
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    volumes:
+      - metabase_data:/metabase-data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+  # Công cụ xem DB nhẹ - chỉ chạy khi: docker compose --profile tools up
+  adminer:
+    image: adminer:4.8.1
+    container_name: stm_adminer
+    profiles: ["tools"]
+    ports:
+      - "${ADMINER_PORT:-8080}:8080"
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+
+volumes:
+  clickhouse_data:
+  metabase_data:

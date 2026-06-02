@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Dữ liệu sinh ra & DuckDB
+data/
+*.duckdb
+*.duckdb.wal
+*.parquet
+
+# Môi trường
+.env
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store

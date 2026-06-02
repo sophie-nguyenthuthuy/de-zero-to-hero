@@ -1,0 +1,2 @@
+# Bộ dữ liệu fixture được sinh trong bộ nhớ bởi tests/conftest.py (deterministic).
+# Thư mục này giữ chỗ cho fixture file nếu cần mở rộng.
