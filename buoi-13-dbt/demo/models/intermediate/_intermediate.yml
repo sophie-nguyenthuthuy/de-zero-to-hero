@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_order_enriched
+    description: "Đơn hàng đã làm giàu: tổng tiền, người mua, thanh toán, vận chuyển."
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: order_amount_vnd
+        description: "Tổng tiền hàng của đơn (VND)."
+
+  - name: int_seller_daily
+    description: "GMV theo ngày của từng người bán (chỉ đơn completed)."
+    columns:
+      - name: gmv_vnd
+        description: "Tổng GMV trong ngày (VND)."

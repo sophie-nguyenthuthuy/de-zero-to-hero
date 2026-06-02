@@ -1,0 +1,12 @@
+# Profile DuckDB - chạy hoàn toàn local, KHÔNG cần Docker/cloud warehouse.
+# Đường dẫn tương đối => dùng kèm DBT_PROFILES_DIR=. để `dbt build` chạy ngay.
+choonline:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: choonline.duckdb
+      # DuckDB ghi đơn-luồng trên 1 file; threads>1 gây race khi test source vừa
+      # seed xong (lúc lúc "table does not exist"). threads=1 cho local là chuẩn.
+      threads: 1
+      # Tất cả schema gom trong 1 file .duckdb

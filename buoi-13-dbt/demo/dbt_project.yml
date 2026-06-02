@@ -1,0 +1,68 @@
+name: 'choonline'
+version: '1.0.0'
+config-version: 2
+
+# Profile khai báo trong profiles.yml (cùng thư mục, dùng DBT_PROFILES_DIR=.)
+profile: 'choonline'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Cấu hình materialization theo từng tầng (layer)
+models:
+  choonline:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      core:
+        +schema: core
+      finance:
+        +schema: finance
+      marketing:
+        +schema: marketing
+
+seeds:
+  choonline:
+    +schema: raw
+    # raw_* là dữ liệu nguồn sinh bởi scripts/generate_raw.py
+    raw_orders:
+      +column_types:
+        order_id: varchar
+    raw_order_items:
+      +column_types:
+        order_item_id: varchar
+    raw_products:
+      +column_types:
+        product_id: varchar
+    raw_sellers:
+      +column_types:
+        seller_id: varchar
+    raw_buyers:
+      +column_types:
+        buyer_id: varchar
+    raw_payments:
+      +column_types:
+        payment_id: varchar
+    raw_shipments:
+      +column_types:
+        shipment_id: varchar
+    category_mapping:
+      +schema: seed
+
+snapshots:
+  choonline:
+    +target_schema: snapshots

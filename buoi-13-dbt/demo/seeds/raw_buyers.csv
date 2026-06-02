@@ -1,0 +1,201 @@
+buyer_id,buyer_name,city,signup_at
+B00001,Bùi Anh,Cần Thơ,2024-06-14
+B00002,Đặng Anh,Hà Nội,2024-07-04
+B00003,Hoàng Linh,Hà Nội,2024-05-03
+B00004,Đỗ Châu,Hà Nội,2024-09-05
+B00005,Trần Hà,TP.HCM,2024-12-03
+B00006,Đặng Hùng,Đà Nẵng,2024-09-27
+B00007,Đỗ Trang,TP.HCM,2024-10-03
+B00008,Phạm Nam,Hải Phòng,2024-12-09
+B00009,Huỳnh Tú,Cần Thơ,2024-08-19
+B00010,Trần Linh,TP.HCM,2024-02-02
+B00011,Huỳnh Anh,Cần Thơ,2024-10-10
+B00012,Phạm Linh,Hà Nội,2024-02-06
+B00013,Nguyễn Linh,Hà Nội,2024-01-17
+B00014,Huỳnh Châu,Cần Thơ,2024-05-01
+B00015,Hoàng Vân,TP.HCM,2024-10-03
+B00016,Lê Vân,TP.HCM,2024-08-30
+B00017,Vũ Lan,Hà Nội,2024-02-19
+B00018,Vũ Phương,Hải Phòng,2024-07-29
+B00019,Đặng Bình,Huế,2024-11-30
+B00020,Trần Bình,Hải Phòng,2024-06-22
+B00021,Trần Linh,TP.HCM,2024-04-07
+B00022,Bùi Tú,TP.HCM,2024-08-04
+B00023,Lê Minh,Hải Phòng,2024-05-07
+B00024,Trần Tú,Nha Trang,2024-10-08
+B00025,Trần Bình,Huế,2024-10-03
+B00026,Nguyễn Châu,Nha Trang,2024-05-01
+B00027,Lê Trang,Hải Phòng,2024-09-03
+B00028,Phạm Quang,Hà Nội,2024-03-25
+B00029,Vũ Anh,Hải Phòng,2024-05-15
+B00030,Đặng Nam,Hải Phòng,2024-12-22
+B00031,Bùi Vân,TP.HCM,2024-04-07
+B00032,Hoàng Lan,Hà Nội,2024-10-23
+B00033,Bùi Bình,Huế,2024-06-09
+B00034,Nguyễn Bình,Cần Thơ,2024-09-01
+B00035,Bùi Hùng,Hà Nội,2024-09-17
+B00036,Trần Hùng,Hà Nội,2024-10-31
+B00037,Trần Linh,Hải Phòng,2024-03-02
+B00038,Đỗ Linh,Cần Thơ,2024-10-31
+B00039,Nguyễn Châu,Hải Phòng,2024-12-02
+B00040,Đỗ Ngọc,Đà Nẵng,2024-04-14
+B00041,Huỳnh Linh,Đà Nẵng,2024-07-21
+B00042,Lê Nam,Hải Phòng,2024-06-10
+B00043,Trần Anh,Hải Phòng,2024-11-14
+B00044,Đỗ Dũng,Hà Nội,2024-10-02
+B00045,Phạm Minh,TP.HCM,2024-06-27
+B00046,Trần Linh,Đà Nẵng,2024-05-25
+B00047,Lê Tú,Nha Trang,2024-10-05
+B00048,Hoàng Anh,Huế,2024-10-10
+B00049,Hoàng Dũng,TP.HCM,2024-05-15
+B00050,Trần Dũng,Huế,2024-10-10
+B00051,Lê Minh,Đà Nẵng,2024-11-05
+B00052,Phạm Ngọc,TP.HCM,2024-12-17
+B00053,Hoàng Vân,Đà Nẵng,2024-01-27
+B00054,Trần Trang,Nha Trang,2024-05-21
+B00055,Nguyễn Anh,Đà Nẵng,2024-03-07
+B00056,Hoàng Hùng,Huế,2024-08-14
+B00057,Bùi Trang,Cần Thơ,2024-01-05
+B00058,Trần Châu,Huế,2024-03-17
+B00059,Bùi Bình,Nha Trang,2024-07-08
+B00060,Đỗ Hà,Hải Phòng,2024-03-06
+B00061,Nguyễn Nam,Đà Nẵng,2024-01-21
+B00062,Huỳnh Lan,Huế,2024-05-07
+B00063,Trần Phương,Nha Trang,2024-10-13
+B00064,Vũ Hà,TP.HCM,2024-03-24
+B00065,Lê Trang,Hà Nội,2024-04-01
+B00066,Huỳnh Trang,Nha Trang,2024-12-08
+B00067,Phạm Minh,TP.HCM,2024-12-25
+B00068,Trần Quang,Nha Trang,2024-01-20
+B00069,Đặng Linh,TP.HCM,2024-08-23
+B00070,Huỳnh Nam,Nha Trang,2024-04-26
+B00071,Phạm Anh,Huế,2024-04-08
+B00072,Vũ Ngọc,Đà Nẵng,2024-02-05
+B00073,Hoàng Phương,Huế,2024-09-17
+B00074,Vũ Ngọc,Hà Nội,2024-02-29
+B00075,Hoàng Hùng,Cần Thơ,2024-05-15
+B00076,Nguyễn Dũng,Cần Thơ,2024-08-10
+B00077,Huỳnh Ngọc,Hải Phòng,2024-11-06
+B00078,Bùi Dũng,Hải Phòng,2024-10-22
+B00079,Phạm Minh,Hà Nội,2024-12-28
+B00080,Vũ Anh,Cần Thơ,2024-10-02
+B00081,Phạm Phương,Hải Phòng,2024-02-05
+B00082,Huỳnh Ngọc,Huế,2024-03-04
+B00083,Hoàng Nam,Huế,2024-07-28
+B00084,Huỳnh Quang,Huế,2024-05-31
+B00085,Bùi Hà,TP.HCM,2024-08-03
+B00086,Vũ Hùng,Cần Thơ,2024-10-18
+B00087,Hoàng Quang,Cần Thơ,2024-01-01
+B00088,Hoàng Nam,TP.HCM,2024-08-08
+B00089,Đỗ Ngọc,Hải Phòng,2024-08-14
+B00090,Đặng Lan,Cần Thơ,2024-08-30
+B00091,Lê Châu,Đà Nẵng,2024-09-20
+B00092,Đỗ Ngọc,Hà Nội,2024-04-30
+B00093,Hoàng Linh,Nha Trang,2024-04-11
+B00094,Lê Anh,Hà Nội,2024-05-05
+B00095,Đặng Châu,Hải Phòng,2024-07-31
+B00096,Đỗ Lan,Huế,2024-12-22
+B00097,Vũ Vân,Hải Phòng,2024-05-04
+B00098,Lê Anh,Nha Trang,2024-02-24
+B00099,Vũ Linh,TP.HCM,2024-12-22
+B00100,Bùi Tú,Hà Nội,2024-10-12
+B00101,Phạm Dũng,Hải Phòng,2024-03-09
+B00102,Đặng Ngọc,Nha Trang,2024-08-14
+B00103,Đỗ Trang,Nha Trang,2024-10-07
+B00104,Đặng Hùng,Huế,2024-08-31
+B00105,Đặng Minh,Nha Trang,2024-05-06
+B00106,Hoàng Vân,Huế,2024-05-02
+B00107,Hoàng Tú,Hà Nội,2024-05-26
+B00108,Phạm Minh,Đà Nẵng,2024-06-12
+B00109,Bùi Châu,TP.HCM,2024-03-18
+B00110,Phạm Quang,Huế,2024-03-19
+B00111,Phạm Châu,Hải Phòng,2024-07-27
+B00112,Huỳnh Tú,Hải Phòng,2024-02-01
+B00113,Phạm Trang,Hải Phòng,2024-10-26
+B00114,Nguyễn Quang,Hải Phòng,2024-01-04
+B00115,Huỳnh Nam,Nha Trang,2024-07-18
+B00116,Vũ Linh,Hải Phòng,2024-04-22
+B00117,Hoàng Trang,Hải Phòng,2024-01-15
+B00118,Vũ Ngọc,Huế,2024-12-13
+B00119,Vũ Hùng,Nha Trang,2024-08-27
+B00120,Lê Anh,Hải Phòng,2024-10-30
+B00121,Đỗ Anh,Hà Nội,2024-11-25
+B00122,Vũ Hà,Nha Trang,2024-08-24
+B00123,Lê Bình,Đà Nẵng,2024-07-13
+B00124,Huỳnh Lan,Hải Phòng,2024-06-16
+B00125,Huỳnh Quang,Đà Nẵng,2024-08-03
+B00126,Hoàng Châu,Hải Phòng,2024-01-10
+B00127,Bùi Bình,Đà Nẵng,2024-04-24
+B00128,Trần Bình,Nha Trang,2024-01-16
+B00129,Phạm Lan,Nha Trang,2024-01-11
+B00130,Đỗ Hà,TP.HCM,2024-03-05
+B00131,Đặng Dũng,Cần Thơ,2024-04-21
+B00132,Đặng Minh,Nha Trang,2024-07-07
+B00133,Lê Dũng,Nha Trang,2024-03-24
+B00134,Hoàng Dũng,Cần Thơ,2024-01-14
+B00135,Hoàng Quang,Hải Phòng,2024-04-11
+B00136,Trần Linh,Hà Nội,2024-12-22
+B00137,Hoàng Dũng,Nha Trang,2024-10-16
+B00138,Nguyễn Phương,Cần Thơ,2024-08-07
+B00139,Huỳnh Châu,Cần Thơ,2024-11-27
+B00140,Huỳnh Anh,Nha Trang,2024-08-03
+B00141,Đặng Dũng,Hải Phòng,2024-07-04
+B00142,Đặng Hà,Hải Phòng,2024-03-31
+B00143,Bùi Minh,Cần Thơ,2024-10-02
+B00144,Đặng Tú,Hải Phòng,2024-10-30
+B00145,Hoàng Ngọc,Nha Trang,2024-05-05
+B00146,Trần Minh,Hải Phòng,2024-05-04
+B00147,Đặng Quang,Đà Nẵng,2024-01-15
+B00148,Đặng Ngọc,TP.HCM,2024-09-06
+B00149,Phạm Phương,Nha Trang,2024-05-12
+B00150,Huỳnh Minh,Cần Thơ,2024-12-25
+B00151,Hoàng Anh,Cần Thơ,2024-04-07
+B00152,Trần Linh,Huế,2024-07-27
+B00153,Đặng Linh,Huế,2024-08-31
+B00154,Đặng Tú,Nha Trang,2024-01-09
+B00155,Trần Nam,TP.HCM,2024-07-26
+B00156,Phạm Nam,Huế,2024-10-24
+B00157,Huỳnh Vân,Cần Thơ,2024-09-28
+B00158,Huỳnh Trang,Huế,2024-10-08
+B00159,Huỳnh Phương,Huế,2024-08-20
+B00160,Hoàng Nam,Đà Nẵng,2024-04-28
+B00161,Trần Lan,Đà Nẵng,2024-03-02
+B00162,Bùi Hùng,TP.HCM,2024-04-20
+B00163,Đặng Minh,Huế,2024-10-28
+B00164,Bùi Nam,Hà Nội,2024-04-09
+B00165,Hoàng Linh,Đà Nẵng,2024-04-01
+B00166,Hoàng Anh,Huế,2024-09-30
+B00167,Lê Minh,Hà Nội,2024-01-28
+B00168,Bùi Nam,Huế,2024-03-05
+B00169,Đặng Dũng,Nha Trang,2024-01-07
+B00170,Đỗ Nam,Hải Phòng,2024-09-02
+B00171,Đặng Ngọc,TP.HCM,2024-01-27
+B00172,Hoàng Vân,Hà Nội,2024-02-03
+B00173,Vũ Vân,Hà Nội,2024-10-22
+B00174,Nguyễn Hà,TP.HCM,2024-10-15
+B00175,Hoàng Châu,TP.HCM,2024-03-01
+B00176,Bùi Trang,Cần Thơ,2024-11-01
+B00177,Đỗ Linh,Nha Trang,2024-09-24
+B00178,Vũ Tú,Hải Phòng,2024-06-01
+B00179,Đỗ Trang,Đà Nẵng,2024-10-18
+B00180,Đỗ Bình,Cần Thơ,2024-02-20
+B00181,Phạm Lan,Đà Nẵng,2024-12-04
+B00182,Trần Hùng,TP.HCM,2024-03-29
+B00183,Bùi Châu,TP.HCM,2024-01-02
+B00184,Vũ Tú,Huế,2024-10-31
+B00185,Đặng Nam,Hà Nội,2024-04-28
+B00186,Hoàng Nam,Huế,2024-08-20
+B00187,Trần Linh,Đà Nẵng,2024-11-16
+B00188,Đỗ Lan,Hải Phòng,2024-02-28
+B00189,Bùi Linh,Huế,2024-03-17
+B00190,Hoàng Hà,Hà Nội,2024-01-31
+B00191,Lê Nam,Cần Thơ,2024-10-18
+B00192,Hoàng Tú,Hà Nội,2024-08-27
+B00193,Hoàng Quang,Đà Nẵng,2024-09-13
+B00194,Bùi Vân,Hải Phòng,2024-02-11
+B00195,Đỗ Bình,Hải Phòng,2024-06-14
+B00196,Đỗ Minh,Hà Nội,2024-02-16
+B00197,Phạm Anh,Nha Trang,2024-12-10
+B00198,Hoàng Bình,Nha Trang,2024-03-30
+B00199,Đặng Tú,Đà Nẵng,2024-04-02
+B00200,Đỗ Trang,Huế,2024-09-08

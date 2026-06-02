@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: mart_buyer_cohort
+    description: "Cohort người mua theo tháng đăng ký x tháng mua, dùng đo retention."
+    columns:
+      - name: cohort_month
+        description: "Tháng đăng ký của người mua (cohort)."
+        tests: [not_null]
+      - name: months_since_signup
+        description: "Số tháng kể từ khi đăng ký tới tháng mua (>= 0)."
+        tests: [not_null]
+      - name: n_active_buyers
+        description: "Số người mua hoạt động trong ô cohort x tháng."

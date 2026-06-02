@@ -1,0 +1,31 @@
+seller_id,seller_name,city,joined_at,status
+S0001,Shop Trần Anh,Huế,2024-05-20,active
+S0002,Shop Phạm Hà,Huế,2024-02-22,active
+S0003,Shop Đỗ Trang,Hà Nội,2024-01-16,active
+S0004,Shop Phạm Linh,Cần Thơ,2024-11-04,active
+S0005,  SHOP BÙI LAN  ,Huế,2024-11-28,suspended
+S0006,Shop Phạm Tú,Cần Thơ,2024-05-22,active
+S0007,Shop Lê Trang,Đà Nẵng,2024-05-22,active
+S0008,Shop Phạm Ngọc,Hà Nội,2024-02-17,suspended
+S0009,Shop Trần Phương,Nha Trang,2024-06-25,active
+S0010,  SHOP NGUYỄN TÚ  ,Cần Thơ,2024-03-04,suspended
+S0011,Shop Trần Nam,Nha Trang,2024-11-17,active
+S0012,Shop Đỗ Lan,Huế,2024-02-05,active
+S0013,Shop Phạm Nam,Hà Nội,2024-04-29,active
+S0014,Shop Vũ Minh,Hải Phòng,2024-11-21,active
+S0015,  SHOP LÊ PHƯƠNG  ,Đà Nẵng,2024-04-17,active
+S0016,Shop Trần Hùng,Cần Thơ,2024-05-05,active
+S0017,Shop Đặng Quang,Đà Nẵng,2024-11-23,active
+S0018,Shop Huỳnh Bình,TP.HCM,2024-01-17,active
+S0019,Shop Vũ Minh,Hà Nội,2024-04-18,active
+S0020,  SHOP PHẠM VÂN  ,Hải Phòng,2024-11-25,suspended
+S0021,Shop Lê Minh,TP.HCM,2024-05-06,active
+S0022,Shop Đỗ Trang,Cần Thơ,2024-07-23,active
+S0023,Shop Phạm Hà,Cần Thơ,2024-09-09,active
+S0024,Shop Nguyễn Dũng,TP.HCM,2024-11-17,active
+S0025,  SHOP VŨ CHÂU  ,Hải Phòng,2024-07-14,suspended
+S0026,Shop Bùi Minh,Cần Thơ,2024-01-06,active
+S0027,Shop Bùi Minh,Nha Trang,2024-11-24,active
+S0028,Shop Trần Nam,Hải Phòng,2024-03-21,suspended
+S0029,Shop Nguyễn Minh,Cần Thơ,2024-04-01,active
+S0030,  SHOP HOÀNG LAN  ,TP.HCM,2024-07-10,active

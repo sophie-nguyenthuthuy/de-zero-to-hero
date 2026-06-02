@@ -1,0 +1,168 @@
+version: 2
+
+# ----------------------------------------------------------------------------
+# SOURCES: dữ liệu raw được nạp bằng seed (raw_*). Khai báo source giúp dùng
+# {{ source(...) }} thay vì hard-code tên bảng, và khai báo FRESHNESS.
+# ----------------------------------------------------------------------------
+sources:
+  - name: choonline_raw
+    description: "Dữ liệu thô của sàn TMĐT ChợOnline (nạp qua dbt seed)."
+    schema: raw
+    # Freshness: cảnh báo nếu dữ liệu cũ. Demo dựa trên cột thời gian của đơn.
+    # Với seed tĩnh, đặt ngưỡng rất rộng để `dbt source freshness` không fail.
+    freshness:
+      warn_after: {count: 90, period: day}
+      error_after: {count: 365, period: day}
+    loaded_at_field: "cast(order_date as timestamp)"
+    tables:
+      - name: raw_orders
+        description: "Đơn hàng. 1 dòng = 1 đơn."
+        columns:
+          - name: order_id
+            tests: [not_null, unique]
+      - name: raw_order_items
+        description: "Dòng hàng trong đơn. 1 dòng = 1 SKU trong 1 đơn."
+        freshness: null
+        loaded_at_field: null
+        columns:
+          - name: order_item_id
+            tests: [not_null, unique]
+      - name: raw_products
+        description: "Danh mục sản phẩm."
+        freshness: null
+        loaded_at_field: null
+        columns:
+          - name: product_id
+            tests: [not_null, unique]
+      - name: raw_sellers
+        description: "Người bán."
+        freshness: null
+        loaded_at_field: null
+        columns:
+          - name: seller_id
+            tests: [not_null, unique]
+      - name: raw_buyers
+        description: "Người mua."
+        freshness: null
+        loaded_at_field: null
+        columns:
+          - name: buyer_id
+            tests: [not_null, unique]
+      - name: raw_payments
+        description: "Thanh toán."
+        freshness: null
+        loaded_at_field: null
+        columns:
+          - name: payment_id
+            tests: [not_null, unique]
+      - name: raw_shipments
+        description: "Vận chuyển."
+        freshness: null
+        loaded_at_field: null
+        columns:
+          - name: shipment_id
+            tests: [not_null, unique]
+
+# ----------------------------------------------------------------------------
+# MODELS: tầng staging (stg_*) — làm sạch 1:1 với source.
+# ----------------------------------------------------------------------------
+models:
+  - name: stg_sellers
+    description: "Người bán đã chuẩn hoá tên/trạng thái."
+    columns:
+      - name: seller_id
+        description: "Khoá chính người bán."
+        tests: [not_null, unique]
+      - name: status
+        description: "Trạng thái shop."
+        tests:
+          - accepted_values:
+              values: ["active", "suspended"]
+
+  - name: stg_buyers
+    description: "Người mua đã chuẩn hoá."
+    columns:
+      - name: buyer_id
+        tests: [not_null, unique]
+
+  - name: stg_products
+    description: "Sản phẩm, giá đã quy đổi cents -> VND."
+    columns:
+      - name: product_id
+        tests: [not_null, unique]
+      - name: seller_id
+        description: "FK tới stg_sellers."
+        tests:
+          - relationships:
+              to: ref('stg_sellers')
+              field: seller_id
+      - name: unit_price_vnd
+        description: "Giá niêm yết (VND)."
+        tests: [positive]
+      - name: category
+        tests: [not_null]
+
+  - name: stg_orders
+    description: "Đơn hàng đã chuẩn hoá trạng thái."
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: buyer_id
+        tests:
+          - relationships:
+              to: ref('stg_buyers')
+              field: buyer_id
+      - name: order_status
+        tests:
+          - accepted_values:
+              values: ["completed", "cancelled", "returned", "pending"]
+
+  - name: stg_order_items
+    description: "Dòng hàng, giá quy đổi VND."
+    columns:
+      - name: order_item_id
+        tests: [not_null, unique]
+      - name: order_id
+        tests:
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: product_id
+        tests:
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+      - name: quantity
+        tests: [not_null, positive]
+      - name: unit_price_vnd
+        tests: [positive]
+
+  - name: stg_payments
+    description: "Thanh toán đã chuẩn hoá."
+    columns:
+      - name: payment_id
+        tests: [not_null, unique]
+      - name: order_id
+        tests:
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: payment_status
+        tests:
+          - accepted_values:
+              values: ["paid", "failed", "refunded"]
+
+  - name: stg_shipments
+    description: "Vận chuyển đã chuẩn hoá."
+    columns:
+      - name: shipment_id
+        tests: [not_null, unique]
+      - name: order_id
+        tests:
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: shipment_status
+        tests:
+          - accepted_values:
+              values: ["delivered", "in_transit", "returned", "lost"]

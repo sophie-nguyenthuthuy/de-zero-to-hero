@@ -1,0 +1,3 @@
+dbt-core>=1.7,<1.9
+dbt-duckdb>=1.7,<1.9
+duckdb>=0.10

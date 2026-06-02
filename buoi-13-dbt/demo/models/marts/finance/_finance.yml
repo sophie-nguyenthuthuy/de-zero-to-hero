@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: mart_gmv_monthly
+    description: "GMV theo tháng x ngành hàng (đơn completed). Nguồn cho biểu đồ doanh thu."
+    columns:
+      - name: gmv_vnd
+        description: "Tổng GMV (VND) của tháng/ngành hàng."
+      - name: order_month
+        description: "Tháng phát sinh đơn."
+        tests: [not_null]
+
+  - name: mart_seller_performance
+    description: "Bảng xếp hạng hiệu suất người bán: GMV, AOV, tỉ lệ huỷ/hoàn."
+    columns:
+      - name: seller_id
+        description: "Khoá người bán."
+        tests: [not_null, unique]
+      - name: cancel_return_rate
+        description: "Tỉ lệ đơn huỷ+hoàn / tổng đơn (0..1)."
+      - name: aov_vnd
+        description: "Giá trị đơn trung bình (VND) của đơn completed."
+
+  - name: mart_cancellation
+    description: "Tỉ lệ huỷ/hoàn theo tháng."
+    columns:
+      - name: order_month
+        tests: [not_null, unique]
+      - name: cancel_return_rate
+        description: "Tỉ lệ huỷ+hoàn / tổng đơn trong tháng (0..1)."

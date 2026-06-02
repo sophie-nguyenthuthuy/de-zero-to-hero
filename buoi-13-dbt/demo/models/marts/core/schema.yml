@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: dim_seller
+    description: "Chiều người bán (1 dòng = 1 shop)."
+    columns:
+      - name: seller_id
+        description: "Khoá chính người bán."
+        tests: [not_null, unique]
+      - name: status
+        description: "Trạng thái shop."
+        tests:
+          - accepted_values:
+              values: ["active", "suspended"]
+
+  - name: dim_product
+    description: "Chiều sản phẩm, có nhãn ngành hàng tiếng Việt."
+    columns:
+      - name: product_id
+        description: "Khoá chính sản phẩm."
+        tests: [not_null, unique]
+      - name: seller_id
+        description: "FK người bán."
+        tests:
+          - relationships:
+              to: ref('dim_seller')
+              field: seller_id
+      - name: category_vn
+        description: "Tên ngành hàng tiếng Việt."
+        tests: [not_null]
+      - name: unit_price_vnd
+        description: "Giá niêm yết (VND)."
+        tests: [positive]
+
+  - name: dim_buyer
+    description: "Chiều người mua."
+    columns:
+      - name: buyer_id
+        description: "Khoá chính người mua."
+        tests: [not_null, unique]
+
+  - name: fct_orders
+    description: "Fact cấp đơn hàng (1 dòng = 1 đơn). Bảng trung tâm cho mart tài chính."
+    columns:
+      - name: order_id
+        description: "Khoá chính đơn hàng."
+        tests: [not_null, unique]
+      - name: buyer_id
+        description: "FK người mua."
+        tests:
+          - relationships:
+              to: ref('dim_buyer')
+              field: buyer_id
+      - name: order_amount_vnd
+        description: "Tổng tiền hàng của đơn (VND), >= 0."
+      - name: order_status
+        description: "Trạng thái đơn."
+        tests:
+          - accepted_values:
+              values: ["completed", "cancelled", "returned", "pending"]
+
+  - name: fct_order_items
+    description: "Fact cấp dòng hàng (1 dòng = 1 SKU/đơn), gắn người bán & ngành hàng."
+    columns:
+      - name: order_item_id
+        description: "Khoá chính dòng hàng."
+        tests: [not_null, unique]
+      - name: order_id
+        description: "FK đơn hàng."
+        tests:
+          - relationships:
+              to: ref('fct_orders')
+              field: order_id
+      - name: seller_id
+        description: "FK người bán (suy ra từ sản phẩm)."
+        tests:
+          - relationships:
+              to: ref('dim_seller')
+              field: seller_id
+      - name: line_amount_vnd
+        description: "Thành tiền dòng = đơn giá * số lượng (VND)."
+        tests: [positive]

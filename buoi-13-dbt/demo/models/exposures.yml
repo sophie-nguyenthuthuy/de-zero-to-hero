@@ -1,0 +1,24 @@
+version: 2
+
+# ----------------------------------------------------------------------------
+# EXPOSURE: khai báo "điểm tiêu thụ" downstream (dashboard, báo cáo, app...).
+# Giúp lineage của dbt biết mart nào đang phục vụ dashboard nào -> đánh giá
+# tác động khi đổi model. Hiển thị trong `dbt docs`.
+# ----------------------------------------------------------------------------
+exposures:
+  - name: dashboard_doanh_thu_choonline
+    label: "Dashboard Doanh thu ChợOnline"
+    type: dashboard
+    maturity: high
+    url: "https://bi.choonline.vn/dashboards/revenue"
+    description: >
+      Bảng điều khiển doanh thu cho ban lãnh đạo: GMV theo tháng/ngành hàng,
+      bảng xếp hạng người bán, tỉ lệ huỷ/hoàn và cohort người mua.
+    depends_on:
+      - ref('mart_gmv_monthly')
+      - ref('mart_seller_performance')
+      - ref('mart_cancellation')
+      - ref('mart_buyer_cohort')
+    owner:
+      name: "Đội Analytics"
+      email: "analytics@choonline.vn"
