@@ -1,0 +1,8 @@
+txn_id,account_id,txn_type,amount,txn_day
+1,100,deposit,10,1
+2,100,deposit,20,2
+3,100,deposit,30,3
+4,100,withdrawal,40,5
+5,100,deposit,50,6
+6,200,deposit,999,1
+7,200,withdrawal,1,2

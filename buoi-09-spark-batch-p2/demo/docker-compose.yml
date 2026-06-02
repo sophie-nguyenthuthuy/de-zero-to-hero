@@ -1,0 +1,36 @@
+# Spark cluster TUỲ CHỌN (master + 1 worker) để chạy `make run-cluster`.
+# Mặc định pipeline chạy LOCAL không cần file này.
+#
+#   docker compose up -d
+#   make run-cluster        # SPARK_MASTER=spark://localhost:7077
+#   docker compose down
+#
+# Spark UI master:  http://localhost:8080
+services:
+  spark-master:
+    image: bitnami/spark:3.5
+    environment:
+      - SPARK_MODE=master
+      - SPARK_RPC_AUTHENTICATION_ENABLED=no
+      - SPARK_RPC_ENCRYPTION_ENABLED=no
+      - SPARK_SSL_ENABLED=no
+    ports:
+      - "7077:7077"   # master RPC
+      - "8080:8080"   # master web UI
+    volumes:
+      - ./:/workspace
+
+  spark-worker:
+    image: bitnami/spark:3.5
+    depends_on:
+      - spark-master
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_MASTER_URL=spark://spark-master:7077
+      - SPARK_WORKER_MEMORY=2G
+      - SPARK_WORKER_CORES=2
+      - SPARK_RPC_AUTHENTICATION_ENABLED=no
+      - SPARK_RPC_ENCRYPTION_ENABLED=no
+      - SPARK_SSL_ENABLED=no
+    volumes:
+      - ./:/workspace

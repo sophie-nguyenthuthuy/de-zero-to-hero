@@ -1,0 +1,4 @@
+loan_id,customer_id,principal,term_months,amount_paid,status,days_past_due
+1,1,100000000,24,90000000,current,0
+2,2,200000000,36,50000000,late,45
+3,3,50000000,12,5000000,default,120

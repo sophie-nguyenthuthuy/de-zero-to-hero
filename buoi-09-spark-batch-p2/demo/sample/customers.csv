@@ -1,0 +1,4 @@
+customer_id,customer_code,cccd,province,occupation,age,monthly_income
+1,KH000001,001234567890,Ha Noi,ky_su,34,55000000
+2,KH000002,001234567891,Ho Chi Minh,kinh_doanh,45,18000000
+3,KH000003,001234567892,Da Nang,cong_nhan,29,9000000
