@@ -1,0 +1,42 @@
+# ViVí - stack chạy thử: API (FastAPI) + PostgreSQL 16.
+# Chạy:  docker compose up --build
+# Swagger: http://localhost:8000/docs
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: vivi
+      POSTGRES_PASSWORD: vivi
+      POSTGRES_DB: vivi
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vivi -d vivi"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg2://vivi:vivi@db:5432/vivi
+      JWT_SECRET: ${JWT_SECRET:-change-me-dev-only-0123456789abcdef0123456789abcdef}
+      JWT_EXPIRE_MIN: 60
+      CORS_ORIGINS: http://localhost:3000,http://localhost:5173
+      SEED_ON_STARTUP: 1
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health').status==200 else 1)\""]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pgdata:
