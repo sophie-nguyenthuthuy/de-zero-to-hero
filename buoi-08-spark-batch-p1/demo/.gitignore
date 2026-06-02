@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Spark / Java
+metastore_db/
+derby.log
+spark-warehouse/
+*.crc
+.spark-staging/
+
+# Dữ liệu sinh ra (không commit data)
+data/
+output/
+gold/
+
+# Môi trường
+.env
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/

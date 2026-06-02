@@ -1,0 +1,53 @@
+# Cụm Spark "mini" để demo chạy job trên master+worker thật.
+# Dùng image bitnami/spark. Mount thư mục project vào để spark-submit job.
+#
+# Chạy:  docker compose up --build
+# Spark master UI: http://localhost:8080
+# Spark app UI:    http://localhost:4040 (khi job đang chạy)
+
+services:
+  spark-master:
+    image: bitnami/spark:3.5
+    environment:
+      - SPARK_MODE=master
+    ports:
+      - "8080:8080"   # master web UI
+      - "7077:7077"   # master RPC
+    volumes:
+      - ./:/opt/cdr
+
+  spark-worker:
+    image: bitnami/spark:3.5
+    depends_on:
+      - spark-master
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_MASTER_URL=spark://spark-master:7077
+      - SPARK_WORKER_MEMORY=2G
+      - SPARK_WORKER_CORES=2
+    volumes:
+      - ./:/opt/cdr
+
+  # Container chạy job: sinh data nhỏ rồi spark-submit lên cụm.
+  cdr-job:
+    image: bitnami/spark:3.5
+    depends_on:
+      - spark-master
+      - spark-worker
+    environment:
+      - PYTHONPATH=/opt/cdr/src
+      - CDR_NUM_ROWS=50000
+      - CDR_NUM_SUBS=5000
+      - CDR_NUM_DAYS=3
+      - SPARK_MASTER=spark://spark-master:7077
+    volumes:
+      - ./:/opt/cdr
+    working_dir: /opt/cdr
+    command: >
+      bash -lc "
+        pip install --no-cache-dir loguru &&
+        python -m cdr_batch.generate_cdr &&
+        spark-submit --master spark://spark-master:7077
+          --conf spark.sql.shuffle.partitions=8
+          src/cdr_batch/jobs/main.py --stage all --show
+      "

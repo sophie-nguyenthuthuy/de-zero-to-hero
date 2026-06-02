@@ -1,0 +1,38 @@
+[project]
+name = "cdr-batch"
+version = "0.1.0"
+description = "ViettelX CDR batch pipeline — demo Buổi 8 (Spark Batch Part 1)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "pyspark>=3.5,<3.6",
+    "loguru>=0.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+# Giảm log ồn ào của Spark khi chạy test
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501"]
