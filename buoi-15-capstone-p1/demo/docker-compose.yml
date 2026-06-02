@@ -1,0 +1,19 @@
+# Stack TUỲ CHỌN — KHÔNG bắt buộc.
+# Đường chạy chuẩn của capstone là local (xem README mục 2: `make all`).
+# File này chỉ đóng gói pipeline vào container để chạy đồng nhất ở mọi máy.
+services:
+  pipeline:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - dlv_data:/app/data
+    command: >
+      bash -lc "pip install -e '.[dev]' &&
+                dulichviet run &&
+                dulichviet status"
+    environment:
+      DLV_DATA_DIR: /app/data
+
+volumes:
+  dlv_data:

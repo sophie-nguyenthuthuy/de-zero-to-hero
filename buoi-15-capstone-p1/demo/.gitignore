@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Môi trường ảo
+.venv/
+venv/
+
+# Dữ liệu sinh ra (bronze/silver/gold/quarantine/reports + DuckDB)
+data/
+
+# Công cụ
+.pytest_cache/
+.ruff_cache/
+.DS_Store
