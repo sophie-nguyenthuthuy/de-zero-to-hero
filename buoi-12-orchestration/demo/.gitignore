@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Dữ liệu sinh ra khi chạy pipeline
+data/
+logs/
+
+# Env thật (chỉ commit .env.example)
+.env
+
+# Airflow runtime
+airflow.cfg
+airflow-webserver.pid
+standalone_admin_password.txt
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/

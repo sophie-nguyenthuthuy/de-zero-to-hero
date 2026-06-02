@@ -1,0 +1,20 @@
+[tool.pytest.ini_options]
+# Cho phép import package `claims` (src/) và `tests`/`quality` (root).
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["data", "logs"]
+
+[tool.ruff.lint]
+# Bộ luật gọn: lỗi cú pháp/import/biến chưa dùng. Bỏ qua E501 (đã set line-length).
+select = ["E", "F", "W", "I"]
+ignore = ["E741", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# DAG cần guarded import + side-effect khi parse; nới vài luật.
+"dags/claims_pipeline.py" = ["E402"]
+"tests/conftest.py" = ["E402"]
