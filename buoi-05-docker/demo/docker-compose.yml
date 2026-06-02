@@ -1,0 +1,39 @@
+# docker-compose: app + postgres, có healthcheck & phụ thuộc theo thứ tự.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-hocmai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hocmai}
+      POSTGRES_DB: ${POSTGRES_DB:-hocmai}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-hocmai} -d ${POSTGRES_DB:-hocmai}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-hocmai}:${POSTGRES_PASSWORD:-hocmai}@db:5432/${POSTGRES_DB:-hocmai}
+      APP_ENV: production
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  pgdata:

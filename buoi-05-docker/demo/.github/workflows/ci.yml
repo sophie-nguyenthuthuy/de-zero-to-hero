@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Quyền tối thiểu.
+permissions:
+  contents: read
+
+jobs:
+  # =========================================================================
+  # Job 1: lint + type + test (matrix Python 3.11 / 3.12) với Postgres service
+  # =========================================================================
+  test:
+    name: Test (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    # Postgres thật cho integration/e2e (CI không dùng testcontainers ở đây
+    # mà trỏ DATABASE_URL vào service này cho nhanh & ổn định).
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: hocmai
+          POSTGRES_PASSWORD: hocmai
+          POSTGRES_DB: hocmai_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U hocmai -d hocmai_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql+psycopg2://hocmai:hocmai@localhost:5432/hocmai_test
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cài Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Cài dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Lint (ruff)
+        run: |
+          ruff check app tests
+          ruff format --check app tests
+
+      - name: Type check (mypy)
+        run: mypy app
+
+      # Docker có sẵn trên runner -> testcontainers chạy được; nhưng để nhanh
+      # và lấy coverage gộp, ta chạy toàn bộ test với coverage gate 85%.
+      - name: Unit + Integration + E2E (coverage gate 85%)
+        run: pytest --cov=app --cov-report=xml --cov-report=term-missing
+
+      - name: Upload coverage artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-py${{ matrix.python-version }}
+          path: coverage.xml
+          if-no-files-found: ignore
+
+  # =========================================================================
+  # Job 2: build Docker image multi-stage (chỉ chạy khi test pass)
+  # =========================================================================
+  docker:
+    name: Build Docker image
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build image (multi-stage)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: hocmai-api:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
