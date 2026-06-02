@@ -1,0 +1,52 @@
+[project]
+name = "smartfarm-flink-demo"
+version = "0.1.0"
+description = "Buổi 10 — Apache Flink stream processing demo (NôngTrạiThôngMinh)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.6",
+    "loguru>=0.7",
+    # producer Kafka — chỉ cần khi đẩy thật vào cluster
+    "kafka-python>=2.0",
+]
+
+[project.optional-dependencies]
+# pyflink nặng và phụ thuộc JVM — chỉ cài khi chạy trên cluster
+flink = ["apache-flink>=1.18"]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+smartfarm-simulate = "src.streaming.simulator:main"
+smartfarm-generate = "src.streaming.generate_sensors:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["src", "src.streaming"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+ignore = [
+    "B008",  # pydantic Field default trong call — chấp nhận
+    "UP045",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/streaming/flink_job.py" = ["E501"]  # SQL dài, để nguyên cho dễ đọc
+"tests/*" = ["E501"]

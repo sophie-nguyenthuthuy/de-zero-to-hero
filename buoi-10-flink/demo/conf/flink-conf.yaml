@@ -1,0 +1,18 @@
+# Cấu hình Flink tối thiểu cho demo (mount vào /opt/flink/conf/flink-conf.yaml).
+jobmanager.rpc.address: jobmanager
+jobmanager.rpc.port: 6123
+jobmanager.memory.process.size: 1024m
+
+taskmanager.memory.process.size: 1728m
+taskmanager.numberOfTaskSlots: 2
+
+parallelism.default: 2
+
+# Bật checkpoint (cần thiết cho keyed-state bền vững).
+execution.checkpointing.interval: 30s
+execution.checkpointing.mode: EXACTLY_ONCE
+state.backend: hashmap
+
+# Cho phép REST submit từ ngoài.
+rest.address: 0.0.0.0
+rest.bind-address: 0.0.0.0
