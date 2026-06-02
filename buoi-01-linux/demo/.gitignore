@@ -1,0 +1,17 @@
+# Du lieu sinh ra trong qua trinh chay pipeline — khong commit
+data/raw/
+data/staging/
+data/rejects/
+data/processed/
+data/reports/
+
+# Log
+logs/
+*.log
+*.log.gz
+
+# He thong
+.DS_Store
+
+# Giu thu muc data/ ton tai trong repo
+!data/.gitkeep

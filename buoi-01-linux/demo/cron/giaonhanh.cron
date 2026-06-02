@@ -1,0 +1,27 @@
+# =============================================================================
+# giaonhanh.cron — vi du crontab chay pipeline GiaoNhanh hang ngay
+# -----------------------------------------------------------------------------
+# CACH CAI:
+#   1) Sua DEMO_ROOT ben duoi cho khop voi duong dan that tren may ban.
+#   2) Nap vao crontab:  crontab cron/giaonhanh.cron
+#      (hoac:  crontab -e  roi dan noi dung nay vao)
+#   3) Kiem tra:  crontab -l
+#
+# Dinh dang cron:  phut  gio  ngay  thang  thu  <lenh>
+# =============================================================================
+
+# --- Bien moi truong cho cron (cron co PATH toi gian) ------------------------
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+DEMO_ROOT=/Users/vsf-thuynt519-l/de-zero-to-hero/buoi-01-linux/demo
+
+# --- 01:00 moi ngay: chay full pipeline tren data/raw ------------------------
+# stdout/stderr da duoc pipeline.sh ghi vao logs/ qua tee; o day chi giu log cron.
+0 1 * * * cd "$DEMO_ROOT" && ./pipeline.sh >> "$DEMO_ROOT/logs/cron.out" 2>&1
+
+# --- 01:30 moi ngay: log rotation — nen log cu hon 7 ngay, xoa cu hon 30 ngay -
+30 1 * * * find "$DEMO_ROOT/logs" -name 'pipeline_*.log' -type f -mtime +7  -exec gzip -f {} \;
+35 1 * * * find "$DEMO_ROOT/logs" -name 'pipeline_*.log.gz' -type f -mtime +30 -delete
+
+# --- (Tuy chon) 06:00 thu Hai: don rejects cu hon 14 ngay --------------------
+0 6 * * 1 find "$DEMO_ROOT/data/rejects" -name 'rejects_*.psv' -mtime +14 -delete
