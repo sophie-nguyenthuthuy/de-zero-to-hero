@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DuLịchViệt — Bảng điều khiển Demo Day</title>
+  <style>
+    :root { --bg:#0f1115; --card:#181b22; --line:#262a33; --ink:#e7eaf0; --muted:#8b93a3;
+            --accent:#16c79a; --accent2:#ffb703; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink);
+           font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; }
+    header { padding:20px 28px; border-bottom:1px solid var(--line); display:flex;
+             align-items:baseline; gap:14px; }
+    header h1 { font-size:20px; margin:0; }
+    header .tag { color:var(--accent); font-weight:700; }
+    header .sub { color:var(--muted); font-size:13px; }
+    main { padding:24px 28px; max-width:1100px; margin:0 auto; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+    .card .label { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.5px; }
+    .card .value { font-size:24px; font-weight:800; margin-top:6px; }
+    .card .value.accent { color:var(--accent); }
+    .card .value.accent2 { color:var(--accent2); }
+    section { margin-top:26px; }
+    section h2 { font-size:15px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; background:var(--card);
+            border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    th, td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); font-size:14px; }
+    th { color:var(--muted); font-weight:600; background:#13161c; }
+    tr:last-child td { border-bottom:none; }
+    td.num { text-align:right; font-variant-numeric:tabular-nums; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:999px; background:#13161c;
+            border:1px solid var(--line); color:var(--accent); font-size:12px; }
+    footer { color:var(--muted); font-size:12px; padding:18px 28px; border-top:1px solid var(--line); }
+    .err { color:#ff6b6b; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>DuLịchViệt <span class="tag">Demo Day</span></h1>
+    <span class="sub">Capstone Part 2 · Batch + Streaming + Serving · Buổi 16</span>
+  </header>
+  <main>
+    <section>
+      <h2>Tổng quan KPI</h2>
+      <div class="cards" id="cards"><div class="card"><div class="label">Đang tải…</div></div></div>
+    </section>
+
+    <section>
+      <h2>Điểm đến hot (live)</h2>
+      <div id="live-top"><span class="pill">Đang tải…</span></div>
+    </section>
+
+    <section>
+      <h2>Top điểm đến theo doanh thu (batch)</h2>
+      <table id="dest-table"><thead><tr>
+        <th>Điểm đến</th><th>Vùng</th><th class="num">Đơn</th>
+        <th class="num">Doanh thu (VND)</th><th class="num">TB/đơn (VND)</th>
+      </tr></thead><tbody></tbody></table>
+    </section>
+
+    <section>
+      <h2>Doanh thu theo ngày (batch)</h2>
+      <table id="daily-table"><thead><tr>
+        <th>Ngày</th><th class="num">Đơn</th><th class="num">Doanh thu (VND)</th>
+      </tr></thead><tbody></tbody></table>
+    </section>
+  </main>
+  <footer>Nguồn dữ liệu: marts DuckDB (gold) + live KPI snapshot · API: FastAPI /kpi, /destinations/top, /revenue/daily, /live/bookings</footer>
+
+  <script>
+    const vnd = (n) => (n ?? 0).toLocaleString('vi-VN');
+
+    async function getJSON(url) {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(url + ' -> ' + r.status);
+      return r.json();
+    }
+
+    async function loadOverview() {
+      const cards = document.getElementById('cards');
+      try {
+        const o = await getJSON('/kpi/overview');
+        const live = o.live || {};
+        cards.innerHTML = `
+          <div class="card"><div class="label">Tổng đơn (batch)</div><div class="value">${vnd(o.batch.bookings)}</div></div>
+          <div class="card"><div class="label">Doanh thu batch (VND)</div><div class="value accent">${vnd(o.batch.revenue_vnd)}</div></div>
+          <div class="card"><div class="label">Điểm đến</div><div class="value">${vnd(o.batch.destinations)}</div></div>
+          <div class="card"><div class="label">Đặt phòng/phút (live)</div><div class="value accent2">${(live.avg_bookings_per_minute ?? 0)}</div></div>
+          <div class="card"><div class="label">Doanh thu live (VND)</div><div class="value accent">${vnd(live.live_revenue_vnd)}</div></div>
+        `;
+        const lt = document.getElementById('live-top');
+        lt.innerHTML = (live.top_destinations || []).map(d =>
+          `<span class="pill">${d.name} · ${d.hits}</span>`).join(' ') || '<span class="pill">chưa có live KPI</span>';
+      } catch (e) {
+        cards.innerHTML = `<div class="card"><div class="label err">Lỗi tải KPI</div><div class="value">${e.message}</div></div>`;
+      }
+    }
+
+    async function loadDestinations() {
+      const tb = document.querySelector('#dest-table tbody');
+      try {
+        const d = await getJSON('/destinations/top?limit=10');
+        tb.innerHTML = d.items.map(r => `<tr>
+          <td>${r.destination_name}</td><td>${r.region}</td>
+          <td class="num">${vnd(r.bookings)}</td>
+          <td class="num">${vnd(r.revenue_vnd)}</td>
+          <td class="num">${vnd(r.avg_booking_vnd)}</td></tr>`).join('');
+      } catch (e) { tb.innerHTML = `<tr><td class="err" colspan="5">${e.message}</td></tr>`; }
+    }
+
+    async function loadDaily() {
+      const tb = document.querySelector('#daily-table tbody');
+      try {
+        const d = await getJSON('/revenue/daily');
+        tb.innerHTML = d.items.map(r => `<tr>
+          <td>${r.date}</td><td class="num">${vnd(r.bookings)}</td>
+          <td class="num">${vnd(r.revenue_vnd)}</td></tr>`).join('');
+      } catch (e) { tb.innerHTML = `<tr><td class="err" colspan="3">${e.message}</td></tr>`; }
+    }
+
+    loadOverview(); loadDestinations(); loadDaily();
+  </script>
+</body>
+</html>

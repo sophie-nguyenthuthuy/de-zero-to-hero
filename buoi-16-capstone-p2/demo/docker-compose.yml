@@ -1,0 +1,79 @@
+# =============================================================================
+# ĐƯỜNG NÂNG CAO (TUỲ CHỌN) — KHÔNG bắt buộc cho demo.
+# Đường chạy chính thức là CỤC BỘ: xem Makefile (`make all`, `make demo`).
+#
+# File này phác hoạ một stack streaming "thật" để học viên thấy bức tranh
+# production: Kafka (message bus) -> Flink (stream processing) -> ClickHouse
+# (OLAP serving) + API. Trong demo, lớp này được THAY bằng:
+#   - producer.py (mô phỏng Kafka)  - processor.py (mô phỏng Flink)
+#   - DuckDB marts (thay ClickHouse) - FastAPI (giữ nguyên)
+#
+# Kiểm tra cú pháp:  docker compose config
+# =============================================================================
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.1
+    environment:
+      ZOOKEEPER_CLIENT_PORT: "2181"
+      ZOOKEEPER_TICK_TIME: "2000"
+    ports:
+      - "2181:2181"
+
+  kafka:
+    image: confluentinc/cp-kafka:7.6.1
+    depends_on:
+      - zookeeper
+    environment:
+      KAFKA_BROKER_ID: "1"
+      KAFKA_ZOOKEEPER_CONNECT: "zookeeper:2181"
+      KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka:9092"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+    ports:
+      - "9092:9092"
+
+  flink-jobmanager:
+    image: flink:1.18-scala_2.12
+    command: jobmanager
+    environment:
+      FLINK_PROPERTIES: "jobmanager.rpc.address: flink-jobmanager"
+    ports:
+      - "8081:8081"
+    depends_on:
+      - kafka
+
+  flink-taskmanager:
+    image: flink:1.18-scala_2.12
+    command: taskmanager
+    environment:
+      FLINK_PROPERTIES: "jobmanager.rpc.address: flink-jobmanager"
+    depends_on:
+      - flink-jobmanager
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.3
+    environment:
+      CLICKHOUSE_DB: "dulichviet"
+      CLICKHOUSE_USER: "default"
+      CLICKHOUSE_PASSWORD: "dulichviet"
+    ports:
+      - "8123:8123"   # HTTP
+      - "9000:9000"   # native
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+
+  api:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: >
+      bash -lc "pip install -e '.[dev]' &&
+                python -m dulichviet.cli run-all &&
+                python -m dulichviet.cli serve --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
+    depends_on:
+      - clickhouse
+      - kafka
