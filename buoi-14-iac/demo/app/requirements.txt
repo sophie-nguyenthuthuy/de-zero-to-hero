@@ -1,0 +1,3 @@
+# Phụ thuộc dịch vụ ingest công-tơ.
+psycopg2-binary==2.9.9
+boto3==1.34.69

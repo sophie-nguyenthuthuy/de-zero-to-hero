@@ -1,0 +1,70 @@
+# CD ĐiệnLực — deploy hạ tầng có GATE.
+# Chỉ chạy khi push lên main hoặc kích hoạt thủ công (chọn môi trường).
+# Mỗi job dùng GitHub Environment -> bật required reviewers để duyệt apply.
+name: cd
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Môi trường triển khai"
+        type: choice
+        options: [staging, prod]
+        default: staging
+
+permissions:
+  contents: read
+
+env:
+  TF_VERSION: "1.7.5"
+  TF_IN_AUTOMATION: "true"
+
+jobs:
+  deploy-staging:
+    name: Deploy STAGING (tự động sau khi merge)
+    runs-on: ubuntu-latest
+    environment: staging # required reviewers cấu hình trong repo settings
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+      - name: init
+        run: terraform -chdir=terraform init -backend=false -input=false
+      - name: plan staging
+        env:
+          TF_VAR_postgres_password: ${{ secrets.PG_PASSWORD_STAGING }}
+        run: |
+          terraform -chdir=terraform plan \
+            -var-file=envs/staging.tfvars -out=staging.tfplan -input=false
+      - name: apply staging (cần runner có Docker)
+        env:
+          TF_VAR_postgres_password: ${{ secrets.PG_PASSWORD_STAGING }}
+        run: terraform -chdir=terraform apply -input=false staging.tfplan
+
+  deploy-prod:
+    name: Deploy PROD (gate duyệt thủ công)
+    runs-on: ubuntu-latest
+    needs: [deploy-staging]
+    # Chỉ deploy prod khi chọn thủ công environment=prod.
+    if: github.event_name == 'workflow_dispatch' && inputs.environment == 'prod'
+    environment: prod # bật "Required reviewers" => gate duyệt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+      - name: init
+        run: terraform -chdir=terraform init -backend=false -input=false
+      - name: plan prod
+        env:
+          TF_VAR_postgres_password: ${{ secrets.PG_PASSWORD_PROD }}
+        run: |
+          terraform -chdir=terraform plan \
+            -var-file=envs/prod.tfvars -out=prod.tfplan -input=false
+      - name: apply prod
+        env:
+          TF_VAR_postgres_password: ${{ secrets.PG_PASSWORD_PROD }}
+        run: terraform -chdir=terraform apply -input=false prod.tfplan
