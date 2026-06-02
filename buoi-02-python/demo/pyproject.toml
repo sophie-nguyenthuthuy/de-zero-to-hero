@@ -1,0 +1,73 @@
+[project]
+name = "phoviet-etl"
+version = "0.1.0"
+description = "Layered Python ETL cho dữ liệu POS chuỗi nhà hàng PhởViệt (Buổi 2 - DE Zero to Hero)"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "DE Zero to Hero" }]
+dependencies = [
+    "pandas>=2.2",
+    "pyarrow>=16",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.2",
+    "loguru>=0.7",
+    "rich>=13.7",
+    "tqdm>=4.66",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "pytest-cov>=5.0",
+    "ruff>=0.4",
+    "black>=24.4",
+    "mypy>=1.10",
+    "pandas-stubs>=2.2",
+    "types-tqdm>=4.66",
+]
+
+[project.scripts]
+phoviet-etl = "phoviet_etl.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/phoviet_etl"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "SIM", "RET"]
+ignore = ["B008"]  # typer dùng Option() trong default param
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["phoviet_etl"]
+mypy_path = "src"
+ignore_missing_imports = true
+disallow_untyped_defs = true
+warn_unused_ignores = false
+no_implicit_optional = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]
+
+[tool.coverage.run]
+source = ["phoviet_etl"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true

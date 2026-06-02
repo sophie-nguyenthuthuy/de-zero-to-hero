@@ -1,0 +1,7 @@
+{"txn_id": "S0101", "branch_code": "HK", "item_name": "Phở bò", "qty": 1, "unit_price": 65000, "vat_rate": 10, "payment_method": "MOMO", "sold_at": "2026-05-30 08:10:00"}
+{"txn_id": "S0102", "branch_code": "HK", "item_name": "Nem rán", "qty": 2, "unit_price": 35000, "vat_rate": 8, "payment_method": "CASH", "sold_at": "2026-05-30 19:40:00"}
+{"txn_id": "S0103", "branch_code": "CG", "item_name": "Bún bò Huế", "qty": 1, "unit_price": 60000, "vat_rate": 10, "payment_method": "ZALOPAY", "sold_at": "2026-05-31 11:30:00"}
+{"txn_id": "S0104", "branch_code": "TB", "item_name": "Nước mía", "qty": 2, "unit_price": 15000, "vat_rate": 8, "payment_method": "CARD", "sold_at": "2026-05-31 15:05:00"}
+{"txn_id": "S0105", "branch_code": "HK", "item_name": "Phở bò", "qty": 1, "unit_price": 65000, "vat_rate": 5, "payment_method": "CASH", "sold_at": "2026-05-31 09:00:00"}
+{"txn_id": "S0106", "branch_code": "HK", "item_name": "Chả giò", "qty": 0, "unit_price": 30000, "vat_rate": 10, "payment_method": "CASH", "sold_at": "2026-05-31 20:00:00"}
+{"txn_id": "S0101", "branch_code": "HK", "item_name": "Phở bò", "qty": 1, "unit_price": 65000, "vat_rate": 10, "payment_method": "MOMO", "sold_at": "2026-05-30 08:10:00"}

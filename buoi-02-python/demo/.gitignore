@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# uv
+uv.lock
+
+# Dữ liệu sinh ra / output
+data/*
+!data/.gitkeep
+out/
+*.parquet
+
+# Môi trường
+.env
